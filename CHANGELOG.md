@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.5
+
+### Changed
+
+- **mimalloc is the global allocator.** It is faster than musl's allocator under concurrent load and returns freed memory to the system.
+
+### Internal
+
+- **Releases publish to crates.io through trusted publishing.** The publish job exchanges its OIDC identity for a short-lived crates.io token, so no registry credential is stored in the repository.
+
 ## 0.1.4
 
 ### Security
