@@ -1,0 +1,1 @@
+- **Cargo dependencies updated.** `cargo update` moves 22 crate(s) to their newest releases: `anstream`, `anstyle`, `anstyle-parse`, `anstyle-query`, `anstyle-wincon`, `cc`, `colorchoice`, `find-msvc-tools`, `h2`, `http`, `ipnet`, `jiff`, `jiff-core`, `jiff-static`, `pin-project-lite`, `rcgen`, `rustc-hash`, `rustls`, `windows-link`, `windows-sys`, `zerocopy`, `zerocopy-derive`.
