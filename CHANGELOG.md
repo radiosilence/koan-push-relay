@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.7
+
+### Internal
+
+- **Cargo dependencies updated.** `cargo update` moves 9 crate(s) to their newest releases: `getrandom`, `hyper`, `memchr`, `r-efi`, `rcgen`, `serde_json`, `signal-hook-registry`, `simd_cesu8`, `sync_wrapper`.
+
 ## 0.1.6
 
 ### Security
