@@ -138,12 +138,16 @@ jobs:
               ;;
           esac
           touches() { printf '%s\n' "$files" | grep -E "$1" | grep -vE '\.md$' > /dev/null; }
+          # A workflow change counts for every job on main, and on a pull request
+          # only for the workflow lint: a full run for every CI edit buys nothing
+          # main's own run does not catch.
+          github='|^\.github/'; [ "${{ github.event_name }}" != pull_request ] || github=
           if [ "$EVENT" != "workflow_dispatch" ] && [ "$release" = false ] && [ -n "$base" ] && files=$(git diff --name-only "$base" HEAD); then
             echo "changes since $(git rev-parse --short "$base"):"
             printf '%s\n' "$files" | sed 's/^/  /'
             # Anything cargo compiles or that decides how.
-            touches '^crates/|^Cargo\.(toml|lock)$|^\.cargo/|^rust-toolchain|^\.github/' || rust=false
-            touches '^deploy/pulumi/|^mise\.toml$|^\.github/' || package=false
+            touches '^crates/|^Cargo\.(toml|lock)$|^\.cargo/|^rust-toolchain'"$github" || rust=false
+            touches '^deploy/pulumi/|^mise\.toml$'"$github" || package=false
             # The static binaries and the image that copies them in. The Rust
             # jobs already check the code, so a pull request builds these
             # only when the recipe changed or the lockfile did, since the
@@ -151,11 +155,11 @@ jobs:
             # glibc build does not; main whenever the binary changed, since
             # CD ships it.
             if [ "$EVENT" = "pull_request" ] || [ "$rust" = false ]; then
-              touches '^Dockerfile$|^Cargo\.lock$|^\.github/' || docker=false
+              touches '^Dockerfile$|^Cargo\.lock$'"$github" || docker=false
             fi
             if [ "$EVENT" = "pull_request" ]; then
               # A new advisory can land on any day; main audits every push.
-              touches '^Cargo\.lock$|Cargo\.toml$|^\.cargo/|^\.github/' || deps=false
+              touches '^Cargo\.lock$|Cargo\.toml$|^\.cargo/'"$github" || deps=false
             fi
           fi
           {
