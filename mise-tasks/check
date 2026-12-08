@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#MISE description="What CI checks: format, lint with warnings as errors, tests, the Pulumi package"
+set -euo pipefail
+actionlint
+git diff --quiet Cargo.lock || { echo 'Cargo.lock has uncommitted changes'; exit 1; }
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets --locked -- -D warnings
+cargo test --workspace --locked
+(cd deploy/pulumi && aube install --frozen-lockfile --silent && aube run --silent check)
