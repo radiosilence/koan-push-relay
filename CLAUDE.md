@@ -24,6 +24,8 @@ The relay answers for the developer's Apple account. A change that lets anyone o
 
 The `changes` job decides from the diff which domains a change touches (`rust`, `package`, `docker`, `deps`) and each CI job runs only for its own, so a skipped job means the change could not affect it and passes `Checks`. `deps` is the exception: main audits every push, since an advisory can land against an unchanged lockfile, and a pull request audits only when it touches a manifest, `Cargo.lock` or `.cargo/`. Pull requests diff against their base, pushes to main against the last commit whose run passed; a manual run or a release runs everything, as does any change under `.github/`. Markdown counts for nothing. Each domain is an allowlist of paths, so a new top-level directory of code needs adding to the domain that builds it, and a new job needs an `if:` on its domain and a place in `Checks`' `needs`.
 
+A pull request is for review and runs the checks alone, on Linux; every build runs on main, so a change that only breaks a build shows there.
+
 The static binaries are built once per architecture (`linux-build`); the image only copies them in, and a release attaches the same tarballs. CI pushes the image as `:<sha>` on main; CD moves `main` onto it, and a release adds the version tags.
 
 ## Check
