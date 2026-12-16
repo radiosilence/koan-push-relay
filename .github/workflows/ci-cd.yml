@@ -148,13 +148,9 @@ jobs:
             # Anything cargo compiles or that decides how.
             touches '^crates/|^Cargo\.(toml|lock)$|^\.cargo/|^rust-toolchain'"$github" || rust=false
             touches '^deploy/pulumi/|^mise\.toml$'"$github" || package=false
-            # The static binaries and the image that copies them in. The Rust
-            # jobs already check the code, so a pull request builds these
-            # only when the recipe changed or the lockfile did, since the
-            # musl build compiles C dependencies (aws-lc-sys) the tests'
-            # glibc build does not; main whenever the binary changed, since
-            # CD ships it.
-            if [ "$EVENT" = "pull_request" ] || [ "$rust" = false ]; then
+            # The static binaries and the image that copies them in: whenever
+            # the binary changed, since CD ships it.
+            if [ "$rust" = false ]; then
               touches '^Dockerfile$|^Cargo\.lock$'"$github" || docker=false
             fi
             if [ "$EVENT" = "pull_request" ]; then
@@ -162,6 +158,8 @@ jobs:
               touches '^Cargo\.lock$|Cargo\.toml$|^\.cargo/'"$github" || deps=false
             fi
           fi
+          # A pull request builds nothing, a release's included: main does.
+          [ "$EVENT" != pull_request ] || docker=false
           {
             echo "rust=$rust"
             echo "package=$package"
@@ -412,10 +410,10 @@ jobs:
           retention-days: ${{ needs.changes.outputs.release == 'true' && 90 || 7 }}
 
   # The binaries above on `scratch`, for both architectures. Nothing runs in
-  # the image's build, so neither architecture needs emulation. A pull request
-  # builds it to prove it builds. Main pushes it under the commit, in parallel
-  # with the checks: nothing deploys a commit tag, and CD moves `main`, and a
-  # release's version tags and `latest`, onto it only once `Checks` has passed.
+  # the image's build, so neither architecture needs emulation. Main pushes it
+  # under the commit, in parallel with the checks: nothing deploys a commit
+  # tag, and CD moves `main`, and a release's version tags and `latest`, onto
+  # it only once `Checks` has passed.
   container:
     name: Container image
     runs-on: ubuntu-latest
