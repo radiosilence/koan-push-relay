@@ -3,7 +3,7 @@
 rust = { version = "latest", components = "rustfmt,clippy" }
 "aqua:rhysd/actionlint" = "1.7.12"
 "aqua:koalaman/shellcheck" = "0.11.0"
-lefthook = "latest"
+hk = "2.18.0"
 node = "24"
 # Exact: the lockfile format and its resolution follow aube's version.
 aube = "2.8.5"
