@@ -642,6 +642,9 @@ jobs:
     timeout-minutes: 30
     needs: [changes, checks]
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.changes.outputs.release == 'true' && needs.checks.result == 'success' }}
+    # crates.io trusts this environment, which only main may use. Without it a
+    # branch could edit this workflow and publish an unreviewed version.
+    environment: crates-io
     permissions:
       contents: read
       id-token: write
