@@ -993,7 +993,7 @@ dependencies = [
 
 [[package]]
 name = "koan-push-relay"
-version = "0.1.7"
+version = "0.1.8"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -1020,7 +1020,7 @@ dependencies = [
 
 [[package]]
 name = "koan-relay-client"
-version = "0.1.7"
+version = "0.1.8"
 dependencies = [
  "base64",
  "hex",
