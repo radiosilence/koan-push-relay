@@ -1,0 +1,1 @@
+- **Dependencies are updated.** `cargo update` moves the lockfile to newer compatible releases, tokio 1.55 among them.
