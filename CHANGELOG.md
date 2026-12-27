@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.9
+
+### Internal
+
+- **Only `main` can publish to crates.io.** The publish job runs in a GitHub environment that no other branch may use.
+
 ## 0.1.8
 
 ### Internal
